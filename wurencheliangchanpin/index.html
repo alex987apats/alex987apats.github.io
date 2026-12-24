@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>无人车辆产品配置_无人驾驶整车选型方案_无人物流车配置参数</title>
+<meta name="description" content="无人车辆产品配置中心，提供无人物流车、无人清扫车、无人配送车的整车配置参数、传感器方案与选型建议，助力园区与城市低速自动驾驶落地。">
+<meta name="keywords" content="无人车辆产品配置,无人驾驶整车选型,无人物流车配置参数,低速自动驾驶方案">
+<link rel="canonical" href="https://www.lumos-autono.example/">
+<style>
+:root{
+  --ink:#111827;
+  --ink-2:#374151;
+  --ink-3:#6b7280;
+  --brand:#1b6b5a;
+  --brand-2:#0f4c41;
+  --brand-3:#2f9e83;
+  --accent:#e0a03a;
+  --line:#e6e9ee;
+  --bg:#f5f8f7;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(16,40,35,.08);
+  --maxw:1180px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:vt;
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover{text-decoration:underline;}
+button{font-family:inherit;cursor:pointer;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+
+.wrap{width:min(92%,var(--maxw));margin-inline:auto;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0;}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.02em;color:var(--brand-2);
+  display:flex;align-items:center;gap:.55rem;text-decoration:none;
+}
+.logo:hover{text-decoration:none;}
+.logo .mark{
+  width:2.1rem;height:2.1rem;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand-3),var(--brand-2));
+  display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:700;
+}
+.logo small{display:block;font-size:.68rem;font-weight:500;color:var(--ink-3);letter-spacing:.14em;}
+
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.5rem .8rem;font-size:.9rem;
+}
+.main-nav ul{list-style:none;display:flex;gap:.35rem;margin:0;padding:0;}
+.main-nav a{
+  display:block;padding:.45rem .8rem;border-radius:999px;color:var(--ink-2);
+  font-size:.94rem;font-weight:500;transition:background .2s,color .2s;
+}
+.main-nav a:hover{background:#eef5f3;color:var(--brand-2);text-decoration:none;}
+.main-nav a[aria-current="true"]{background:var(--brand);color:#fff;}
+.header-cta{
+  background:var(--accent);color:#2b1c00;border:0;border-radius:999px;
+  padding:.55rem 1.1rem;font-weight:700;font-size:.9rem;white-space:nowrap;
+}
+.header-cta:hover{background:#c98d2b;}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:radial-gradient(1200px 520px at 85% -10%,#d9efe9 0%,transparent 60%),
+             linear-gradient(180deg,#f2f8f6 0%,#ffffff 100%);
+  padding:3.4rem 0 3rem;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:700;
+  color:var(--brand-2);background:#e4f1ed;border:1px solid #cbe5dd;
+  padding:.32rem .85rem;border-radius:999px;letter-spacing:.06em;
+}
+h1{font-size:clamp(1.7rem,4.2vw,2.7rem);line-height:1.28;margin:.9rem 0 .8rem;letter-spacing:-.01em;}
+h1 em{font-style:normal;color:var(--brand);}
+.hero p.lead{color:var(--ink-2);font-size:1.02rem;max-width:44ch;margin:0 0 1.5rem;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;}
+.btn{
+  display:inline-block;border-radius:999px;padding:.72rem 1.5rem;font-weight:700;
+  font-size:.95rem;border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn:hover{text-decoration:none;transform:translateY(-2px);}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(27,107,90,.28);}
+.btn-primary:hover{background:var(--brand-2);}
+.btn-ghost{background:#fff;color:var(--brand-2);border-color:#cfe3dd;}
+.btn-ghost:hover{background:#f0f7f5;}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:1.9rem;padding-top:1.3rem;border-top:1px dashed #d3e2dd;}
+.hero-stats div strong{display:block;font-size:1.35rem;color:var(--brand-2);font-variant-numeric:tabular-nums;}
+.hero-stats div span{font-size:.82rem;color:var(--ink-3);}
+.hero-figure{
+  border-radius:22px;overflow:hidden;box-shadow:var(--shadow);
+  background:#dfeee9;position:relative;
+}
+.hero-figure img{width:100%;aspect-ratio:4/3;object-fit:cover;}
+.hero-figure figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:.9rem 1.1rem;
+  background:linear-gradient(180deg,transparent,rgba(6,32,27,.82));
+  color:#eaf6f2;font-size:.85rem;
+}
+
+/* section basics */
+section{padding:3.2rem 0;}
+.section-head{max-width:62ch;margin-bottom:1.8rem;}
+.section-head h2{font-size:clamp(1.35rem,2.6vw,1.85rem);margin:.35rem 0 .6rem;letter-spacing:-.01em;}
+.section-head p{color:var(--ink-3);margin:0;}
+.kicker{font-size:.78rem;font-weight:700;letter-spacing:.16em;color:var(--brand-3);text-transform:uppercase;}
+
+/* filter tabs */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;
+  margin-bottom:1.4rem;
+}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;}
+.tab{
+  border:1px solid #d6e3df;background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.42rem 1rem;font-size:.88rem;font-weight:600;
+  transition:all .18s;
+}
+.tab:hover{border-color:var(--brand-3);color:var(--brand-2);}
+.tab[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;}
+.search-box{position:relative;flex:1 1 220px;max-width:300px;}
+.search-box input{
+  width:100%;padding:.55rem .9rem .55rem 2.2rem;border-radius:999px;
+  border:1px solid #d6e3df;background:#fff;font-size:.9rem;color:var(--ink);
+}
+.search-box::before{
+  content:"🔍";position:absolute;left:.75rem;top:50%;transform:translateY(-50%);
+  font-size:.85rem;opacity:.65;
+}
+.filter-note{font-size:.82rem;color:var(--ink-3);margin:.2rem 0 1rem;}
+
+/* cards grid */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.2rem;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:0 16px 36px rgba(16,40,35,.12);border-color:#cde4de;}
+.card .thumb{position:relative;background:#eaf2f0;}
+.card .thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;}
+.card .badge{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(15,76,65,.9);color:#eafaf5;
+  font-size:.72rem;font-weight:700;padding:.22rem .6rem;border-radius:999px;letter-spacing:.04em;
+}
+.card-body{padding:1.05rem 1.1rem 1.15rem;display:flex;flex-direction:column;gap:.55rem;flex:1;}
+.card-body h3{font-size:1.08rem;margin:0;}
+.card-body p{font-size:.9rem;color:var(--ink-2);margin:0;}
+.spec-list{list-style:none;margin:.2rem 0 0;padding:0;display:grid;gap:.28rem;}
+.spec-list li{font-size:.83rem;color:var(--ink-3);display:flex;gap:.45rem;}
+.spec-list li b{color:var(--ink-2);font-weight:600;min-width:4.2em;}
+.card-foot{margin-top:auto;display:flex;align-items:center;gap:.6rem;padding-top:.7rem;border-top:1px solid #eef2f1;}
+.like-btn,.fav-btn{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid #dbe6e3;background:#fbfdfc;
+  color:var(--ink-2);border-radius:999px;padding:.32rem .78rem;font-size:.83rem;font-weight:600;
+  transition:all .18s;
+}
+.like-btn:hover,.fav-btn:hover{border-color:var(--brand-3);color:var(--brand-2);}
+.like-btn[aria-pressed="true"]{background:#fdeaea;border-color:#f2b9b9;color:#b3261e;}
+.fav-btn[aria-pressed="true"]{background:#fdf5e4;border-color:#f0d18f;color:#8a5d0c;}
+.tag-chip{
+  margin-left:auto;font-size:.74rem;color:var(--brand-2);background:#e8f4f0;
+  padding:.2rem .6rem;border-radius:999px;font-weight:600;
+}
+.empty-hint{
+  display:none;grid-column:1/-1;text-align:center;color:var(--ink-3);
+  padding:2.5rem 1rem;border:1px dashed #cfdedb;border-radius:var(--radius);font-size:.95rem;
+}
+.empty-hint.show{display:block;}
+
+/* config depth */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center;}
+.split figure{margin:0;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);}
+.split figure img{width:100%;aspect-ratio:5/4;object-fit:cover;}
+.checklist{list-style:none;padding:0;margin:1.1rem 0 0;display:grid;gap:.6rem;}
+.checklist li{display:flex;gap:.6rem;font-size:.94rem;color:var(--ink-2);}
+.checklist li::before{
+  content:"✓";flex:0 0 auto;width:1.35rem;height:1.35rem;border-radius:50%;
+  background:#e2f1ec;color:var(--brand-2);display:grid;place-items:center;
+  font-size:.78rem;font-weight:800;margin-top:.15rem;
+}
+
+/* timeline / news */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem;}
+.news-item{
+  background:#fff;border-left:4px solid var(--brand-3);border-radius:12px;
+  padding:1rem 1.1rem;box-shadow:0 3px 12px rgba(16,40,35,.05);
+  transition:border-color .2s,transform .2s;
+}
+.news-item:hover{border-left-color:var(--accent);transform:translateX(4px);}
+.news-item time{font-size:.78rem;color:var(--ink-3);letter-spacing:.05em;}
+.news-item h3{font-size:1rem;margin:.3rem 0 .35rem;}
+.news-item p{font-size:.87rem;color:var(--ink-2);margin:0;}
+
+/* faq */
+.faq{display:grid;gap:.75rem;max-width:900px;}
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:#fff;border:0;padding:.95rem 1.1rem;
+  font-size:.98rem;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q::after{content:"+";color:var(--brand-3);font-size:1.2rem;font-weight:800;transition:transform .2s;}
+.faq-item.open .faq-q::after{transform:rotate(45deg);}
+.faq-a{display:none;padding:0 1.1rem 1.05rem;font-size:.9rem;color:var(--ink-2);}
+.faq-item.open .faq-a{display:block;}
+
+/* cta band */
+.cta-band{
+  background:linear-gradient(120deg,var(--brand-2),var(--brand) 60%,#2f9e83);
+  color:#eefaf6;border-radius:22px;padding:2.4rem 1.6rem;text-align:center;
+  margin:1rem auto 0;width:min(94%,var(--maxw));
+}
+.cta-band h2{margin:.2rem 0 .7rem;font-size:clamp(1.3rem,2.6vw,1.8rem);color:#fff;}
+.cta-band p{max-width:60ch;margin:0 auto 1.4rem;color:#cdece4;font-size:.94rem;}
+.cta-band .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.5);}
+.cta-band .btn-ghost:hover{background:rgba(255,255,255,.24);}
+
+/* footer */
+.site-footer{background:#0b2a24;color:#a9c7bf;padding:2.6rem 0 1.4rem;margin-top:3rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem;}
+.site-footer h4{color:#e6f6f1;font-size:.95rem;margin:0 0 .7rem;letter-spacing:.04em;}
+.site-footer p{font-size:.86rem;margin:0 0 .6rem;}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;}
+.site-footer a{color:#bfdcd4;font-size:.86rem;}
+.site-footer a:hover{color:#fff;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+  font-size:.78rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;color:#7fa79d;
+}
+
+/* toast + backtop */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.2rem);
+  background:#122f2a;color:#eafaf5;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:120;
+  box-shadow:0 12px 30px rgba(0,0,0,.28);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.backtop{
+  position:fixed;right:1.1rem;bottom:1.4rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.05rem;display:grid;place-items:center;
+  box-shadow:0 10px 24px rgba(27,107,90,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;
+}
+.backtop.show{opacity:1;pointer-events:auto;}
+.backtop:hover{transform:translateY(-3px);}
+
+/* reveal animation */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.in{opacity:1;transform:none;}
+
+@media (max-width:1024px){
+  .hero-grid{gap:1.6rem;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .footer-grid > div:first-child{grid-column:1/-1;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block;}
+  .main-nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(16,40,35,.1);
+    padding:.6rem 6%;
+  }
+  .main-nav.open{display:block;}
+  .main-nav ul{flex-direction:column;gap:.15rem;}
+  .main-nav a{padding:.6rem .4rem;border-radius:8px;}
+  .header-cta{display:none;}
+  .hero{padding:2.2rem 0;}
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-figure{order:-1;}
+  .split{grid-template-columns:1fr;gap:1.4rem;}
+  .split figure{order:-1;}
+  section{padding:2.3rem 0;}
+  .card-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .cta-band{padding:1.9rem 1.1rem;border-radius:16px;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="无人车辆产品配置 首页">
+      <span class="mark">配置</span>
+      <span>无人车辆产品配置<small>整车型谱 · 选型中枢</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-controls="mainNav" aria-expanded="false">菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" aria-current="true">首页</a></li>
+        <li><a href="#models">整车型谱</a></li>
+        <li><a href="#configuration">配置逻辑</a></li>
+        <li><a href="#news">动态资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系选型</a></li>
+      </ul>
+    </nav>
+    <button class="header-cta" id="copyLinkTop">复制本页链接</button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">低速自动驾驶 · 整车配置白皮书</span>
+      <h1>无人车辆<em>产品配置</em>全维度选型指南</h1>
+      <p class="lead">从底盘轴距、电池包容量到激光雷达与计算平台，我们把一台无人车的配置拆解为可对比、可验证、可落地的参数表，帮助园区、厂区与城市末端场景快速完成整车型谱匹配。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#models">查看整车型谱</a>
+        <a class="btn btn-ghost" href="#configuration">了解配置逻辑</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>12 类</strong><span>可配置底盘平台</span></div>
+        <div><strong>36 项</strong><span>传感器组合方案</span></div>
+        <div><strong>4 档</strong><span>计算平台算力</span></div>
+        <div><strong>56—180km</strong><span>单次续航可选区间</span></div>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" alt="无人车辆产品配置中的整车与电子控制单元展示" loading="eager" width="1200" height="900">
+      <figcaption>无人车辆产品配置示意：底盘平台、动力电池与感知计算模组一体化集成。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="models">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Vehicle Lineup</span>
+      <h2>无人车辆产品配置整车型谱</h2>
+      <p>按场景划分的四类主力车型，每一项配置都可以按需增减。点击标签筛选，或直接输入车型名称、场景、续航关键词进行实时过滤。</p>
+    </div>
+
+    <div class="toolbar reveal">
+      <div class="tabs" role="group" aria-label="车型标签筛选">
+        <button class="tab" data-filter="all" aria-pressed="true">全部车型</button>
+        <button class="tab" data-filter="物流" aria-pressed="false">无人物流车</button>
+        <button class="tab" data-filter="配送" aria-pressed="false">无人配送车</button>
+        <button class="tab" data-filter="清扫" aria-pressed="false">无人清扫车</button>
+        <button class="tab" data-filter="巡检" aria-pressed="false">无人巡检车</button>
+      </div>
+      <div class="search-box">
+        <input type="search" id="modelSearch" placeholder="搜索车型、场景或续航" aria-label="搜索无人车辆产品配置">
+      </div>
+    </div>
+    <p class="filter-note" id="filterNote">当前显示全部 6 款车型配置方案。</p>
+
+    <div class="card-grid" id="cardGrid">
+
+      <article class="card reveal" data-tags="物流" data-name="载重王 X6 无人物流车 园区 180km">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=800&q=80" alt="载重王X6无人物流车的底盘与货箱配置" loading="lazy" width="800" height="500">
+          <span class="badge">物流主力</span>
+        </div>
+        <div class="card-body">
+          <h3>载重王 X6 无人物流车</h3>
+          <p>面向封闭园区与厂区转运，货箱容积 3.2 立方米，支持厢式与平板两种配置。</p>
+          <ul class="spec-list">
+            <li><b>载重</b>800 kg</li>
+            <li><b>续航</b>180 km</li>
+            <li><b>感知</b>2 激光雷达 + 4 毫米波</li>
+          </ul>
+          <div class="card-foot">
+            <button class="like-btn" type="button" aria-pressed="false" data-likes="46">👍 <span>46</span></button>
+            <button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <span class="tag-chip">物流</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal" data-tags="配送" data-name="末端星 D2 无人配送车 社区 120km">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" alt="末端星D2无人配送车的多格货柜配置" loading="lazy" width="800" height="500">
+          <span class="badge">末端配送</span>
+        </div>
+        <div class="card-body">
+          <h3>末端星 D2 无人配送车</h3>
+          <p>社区与写字楼末端配送配置，八格智能货柜，支持扫码取件与温控选装。</p>
+          <ul class="spec-list">
+            <li><b>载重</b>240 kg</li>
+            <li><b>续航</b>120 km</li>
+            <li><b>感知</b>1 激光雷达 + 视觉融合</li>
+          </ul>
+          <div class="card-foot">
+            <button class="like-btn" type="button" aria-pressed="false" data-likes="31">👍 <span>31</span></button>
+            <button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <span class="tag-chip">配送</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal" data-tags="清扫" data-name="洁净者 S4 无人清扫车 环卫 90km">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=800&q=80" alt="洁净者S4无人清扫车的滚刷与水箱配置" loading="lazy" width="800" height="500">
+          <span class="badge">环卫清扫</span>
+        </div>
+        <div class="card-body">
+          <h3>洁净者 S4 无人清扫车</h3>
+          <p>适用于广场、公园与园区道路，配置双滚刷、雾炮降尘与 160L 水箱。</p>
+          <ul class="spec-list">
+            <li><b>清扫宽</b>1.8 m</li>
+            <li><b>续航</b>90 km</li>
+            <li><b>感知</b>3D 激光 + 补盲摄像头</li>
+          </ul>
+          <div class="card-foot">
+            <button class="like-btn" type="button" aria-pressed="false" data-likes="28">👍 <span>28</span></button>
+            <button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <span class="tag-chip">清扫</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal" data-tags="巡检" data-name="巡界者 R7 无人巡检车 厂区 150km">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?auto=format&fit=crop&w=800&q=80" alt="巡界者R7无人巡检车的云台与红外相机配置" loading="lazy" width="800" height="500">
+          <span class="badge">安防巡检</span>
+        </div>
+        <div class="card-body">
+          <h3>巡界者 R7 无人巡检车</h3>
+          <p>长时厂区周界巡检，配置红外热成像、云台相机与声光告警模块。</p>
+          <ul class="spec-list">
+            <li><b>续航</b>150 km</li>
+            <li><b>感知</b>双光相机 + 雷达</li>
+            <li><b>云台</b>30 倍光学变焦</li>
+          </ul>
+          <div class="card-foot">
+            <button class="like-btn" type="button" aria-pressed="false" data-likes="37">👍 <span>37</span></button>
+            <button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <span class="tag-chip">巡检</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal" data-tags="物流" data-name="轻载灵 L1 无人物流车 车间 56km">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=800&q=80" alt="轻载灵L1无人物流车的小型车身配置" loading="lazy" width="800" height="500">
+          <span class="badge">轻载灵活</span>
+        </div>
+        <div class="card-body">
+          <h3>轻载灵 L1 无人物流车</h3>
+          <p>车身紧凑，转弯半径小，适合车间窄道与楼层间物料转运场景。</p>
+          <ul class="spec-list">
+            <li><b>载重</b>120 kg</li>
+            <li><b>续航</b>56 km</li>
+            <li><b>车宽</b>720 mm</li>
+          </ul>
+          <div class="card-foot">
+            <button class="like-btn" type="button" aria-pressed="false" data-likes="19">👍 <span>19</span></button>
+            <button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <span class="tag-chip">物流</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal" data-tags="配送 巡检" data-name="方舟 M3 多用途无人车 城市 130km">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" alt="方舟M3多用途无人车的模块化货箱与传感器配置" loading="lazy" width="800" height="500">
+          <span class="badge">模块化</span>
+        </div>
+        <div class="card-body">
+          <h3>方舟 M3 多用途无人车</h3>
+          <p>可换装货箱、消杀、巡检三种上装，一套底盘覆盖多种配置需求。</p>
+          <ul class="spec-list">
+            <li><b>载重</b>400 kg</li>
+            <li><b>续航</b>130 km</li>
+            <li><b>计算</b>256 TOPS 可选</li>
+          </ul>
+          <div class="card-foot">
+            <button class="like-btn" type="button" aria-pressed="false" data-likes="24">👍 <span>24</span></button>
+            <button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <span class="tag-chip">配送</span>
+          </div>
+        </div>
+      </article>
+
+      <p class="empty-hint" id="emptyHint">没有找到匹配的无人车辆产品配置，请尝试其他关键词，例如“物流”“配送”“清扫”。</p>
+    </div>
+  </div>
+</section>
+
+<section id="configuration">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="kicker">Configuration Logic</span>
+      <h2>无人车辆产品配置的四层拆解方法</h2>
+      <p>配置一台无人车并不是堆参数，而是让动力、感知、计算与安全四层彼此匹配。我们建议客户先锁定场景与作业节拍，再反推各层的最低配置基线。</p>
+      <ul class="checklist">
+        <li><b>动力层：</b>电池容量、充电方式与电机功率决定续航和爬坡能力，园区平路场景可适当下探配置。</li>
+        <li><b>感知层：</b>激光雷达数量与安装角度直接影响中远距障碍识别，雨雾地区建议增加毫米波冗余。</li>
+        <li><b>计算层：</b>算力从 64 TOPS 到 512 TOPS 分档，根据并发感知通道与地图复杂度选择。</li>
+        <li><b>安全层：</b>配置独立制动回路、急停按钮与远程接管链路，是无人车辆产品配置的硬性底线。</li>
+      </ul>
+    </div>
+    <figure class="reveal">
+      <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80" alt="工程师在调试无人车辆的感知与计算配置" loading="lazy" width="1000" height="800">
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Scenario Matching</span>
+      <h2>不同场景下的配置建议</h2>
+      <p>同样是无人车辆产品配置，厂区、社区与城市道路对参数的要求差别很大。以下建议来自实际项目交付整理的配置取向。</p>
+    </div>
+    <div class="news-grid">
+      <div class="news-item reveal">
+        <h3>封闭园区转运</h3>
+        <p>道路规整、车速不超过 15km/h，配置可聚焦载重与续航，感知层采用双激光雷达加视觉补盲即可满足需求。</p>
+      </div>
+      <div class="news-item reveal">
+        <h3>社区末端配送</h3>
+        <p>窄路、行人混行是常态，建议配置低速避障策略与语音提示喇叭，货柜温控作为可选配置单独报价。</p>
+      </div>
+      <div class="news-item reveal">
+        <h3>城市环卫作业</h3>
+        <p>清扫车需要兼顾作业功率与水耗，配置上增加水箱、雾炮与边刷升降机构，续航按班次倒推电池包容量。</p>
+      </div>
+      <div class="news-item reveal">
+        <h3>厂区夜间巡检</h3>
+        <p>低照度环境以红外与双光相机为核心配置，配合补光灯与云台巡航，长续航电池包可减少夜间换电次数。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Newsroom</span>
+      <h2>无人车辆产品配置动态</h2>
+      <p>围绕整车型谱、配置升级与行业落地的最新进展，持续更新供选型参考。</p>
+    </div>
+    <div class="news-grid">
+      <article class="news-item reveal">
+        <time datetime="2026-12-18">2026-12-18</time>
+        <h3>新一代 60kWh 电池包进入配置清单</h3>
+        <p>新电池包在保持车身尺寸不变的前提下将满载续航提升至 180km，已开放给物流与巡检两类车型选装。</p>
+      </article>
+      <article class="news-item reveal">
+        <time datetime="2026-11-27">2026-11-27</time>
+        <h3>感知套件增加雨雾冗余选项</h3>
+        <p>针对多雨地区客户，无人车辆产品配置表新增毫米波雷达冗余包，可在中雨条件下稳定识别 40 米内障碍。</p>
+      </article>
+      <article class="news-item reveal">
+        <time datetime="2026-11-05">2026-11-05</time>
+        <h3>模块化上装适配方舟 M3 底盘</h3>
+        <p>消杀、货箱与巡检三种上装完成快速换装验证，单次换装时间控制在 30 分钟以内，降低一车多用门槛。</p>
+      </article>
+      <article class="news-item reveal">
+        <time datetime="2026-10-12">2026-10-12</time>
+        <h3>配置选型工具上线，支持参数对比</h3>
+        <p>选型工具可将两款车型的电池、感知、算力与载重逐项并列展示，帮助采购方在一页内完成配置决策。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">FAQ</span>
+      <h2>无人车辆产品配置常见问题</h2>
+      <p>以下是客户在配置选型阶段最常提出的疑问，点击问题即可展开查看解答。</p>
+    </div>
+    <div class="faq" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">配置一台无人车需要多长时间？</button>
+        <div class="faq-a">标准配置车型通常在 30 至 45 天内完成交付；若涉及定制上装或特殊感知方案，周期会延长至 60 天左右。选型确认后我们会给出逐项配置清单与交付节点。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">激光雷达数量是否可以减少以降低配置成本？</button>
+        <div class="faq-a">在封闭、车速低且道路规整的场景中，可以精简为单雷达加多目视觉的方案；但在人车混行或雨雾频发的环境中，不建议削减雷达配置，以免影响避障可靠性。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">配置中的续航数据是空载还是满载？</button>
+        <div class="faq-a">整车型谱中的续航标注为满载工况下的综合估算值，测试环境为常温平路、平均车速 12km/h。冬季低温或频繁启停场景下，实际续航会有一定下降。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">能否在一台底盘上更换不同上装？</button>
+        <div class="faq-a">方舟 M3 等模块化底盘支持货箱、消杀、巡检三种上装快速更换，接口与供电协议统一，换装后需重新完成一次标定即可投入使用。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">配置确定后还支持后续升级吗？</button>
+        <div class="faq-a">计算平台与传感器采用开放接口设计，支持后续增配毫米波雷达、补光灯或更高算力模组，升级不影响原有底盘与电池配置。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="cta-band reveal">
+    <h2>需要一份专属的无人车辆产品配置清单？</h2>
+    <p>告诉我们作业场景、单车班次里程与载重要求，我们会在一页内给出推荐车型、必备配置与可选升级项，方便直接用于立项与预算测算。</p>
+    <button class="btn btn-ghost" id="copyLink">复制本页链接分享给团队</button>
+    <a class="btn btn-primary" href="#models" style="margin-left:.5rem;">回到整车型谱</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h4>无人车辆产品配置</h4>
+      <p>专注低速自动驾驶整车配置与选型服务，覆盖物流、配送、清扫与巡检四类主力场景，提供可验证的配置参数与交付支持。</p>
+      <p>工作时间：周一至周六 09:00—18:30</p>
+    </div>
+    <div>
+      <h4>快速导航</h4>
+      <ul>
+        <li><a href="#top">首页</a></li>
+        <li><a href="#models">整车型谱</a></li>
+        <li><a href="#configuration">配置逻辑</a></li>
+        <li><a href="#news">动态资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>配置服务</h4>
+      <ul>
+        <li><a href="#configuration">参数对比与选型</a></li>
+        <li><a href="#models">传感器方案定制</a></li>
+        <li><a href="#faq">交付周期说明</a></li>
+        <li><a href="#contact">配置清单申请</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 无人车辆产品配置 · 保留所有权利</span>
+    <span>本站配置参数为选型参考，实际以交付清单为准</span>
+  </div>
+</footer>
+
+<button class="backtop" id="backTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "无人车辆产品配置",
+  "url": "https://www.lumos-autono.example/",
+  "description": "无人车辆产品配置中心，提供无人物流车、无人配送车、无人清扫车与无人巡检车的整车配置参数与选型建议。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "无人车辆产品配置",
+    "url": "https://www.lumos-autono.example/"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* mobile nav */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 768){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+      }
+      document.querySelectorAll('.main-nav a').forEach(function(x){ x.removeAttribute('aria-current'); });
+      a.setAttribute('aria-current','true');
+    });
+  });
+
+  /* filter + search */
+  var tabs = document.querySelectorAll('.tab');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var search = document.getElementById('modelSearch');
+  var note = document.getElementById('filterNote');
+  var emptyHint = document.getElementById('emptyHint');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = (search.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tags = (card.dataset.tags || '').split(/\s+/);
+      var name = (card.dataset.name || '').toLowerCase();
+      var matchTag = (currentFilter === 'all') || tags.indexOf(currentFilter) > -1;
+      var matchQuery = !q || name.indexOf(q) > -1 || tags.join(' ').indexOf(q) > -1;
+      var show = matchTag && matchQuery;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyHint.classList.toggle('show', visible === 0);
+    note.textContent = '当前显示 ' + visible + ' 款车型配置方案' + (currentFilter === 'all' ? '' : '（筛选：' + currentFilter + '）') + (q ? '，关键词“' + q + '”' : '') + '。';
+  }
+
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.setAttribute('aria-pressed','false'); });
+      tab.setAttribute('aria-pressed','true');
+      currentFilter = tab.dataset.filter;
+      applyFilter();
+    });
+  });
+  search.addEventListener('input', applyFilter);
+
+  /* like / favorite */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      var base = parseInt(btn.dataset.likes, 10);
+      btn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+      btn.querySelector('span').textContent = pressed ? base : base + 1;
+      if(!pressed){ toast('已为该车型配置点赞'); }
+    });
+  });
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+      btn.textContent = pressed ? '☆ 收藏' : '★ 已收藏';
+      toast(pressed ? '已取消收藏该配置' : '已收藏该车型配置');
+    });
+  });
+
+  /* FAQ accordion */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i){
+        i.classList.remove('open');
+        i.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* copy link */
+  function copyLink(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ toast('本页链接已复制到剪贴板'); })
+      .catch(function(){ toast('复制失败，请手动复制地址栏链接'); });
+    } else {
+      toast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  }
+  document.getElementById('copyLink').addEventListener('click', copyLink);
+  document.getElementById('copyLinkTop').addEventListener('click', copyLink);
+
+  /* back to top */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ backTop.classList.add('show'); }
+    else { backTop.classList.remove('show'); }
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* reveal on scroll */
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
